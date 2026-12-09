@@ -1,6 +1,7 @@
 // Riimukiven käännös: kiven riimut ja niiden alla suomennos, joka
 // "kääntyy" näkyviin kirjain kerrallaan. Sulkeutuu [E]:llä, kun pelaaja
 // kävelee pois tai hetken kuluttua.
+import { mobileText } from './mobile.js';
 import { drawRunes } from '../game/lore.js';
 
 const CLOSE_DIST = 6;
@@ -31,7 +32,7 @@ export class RunePanel {
     this.t = 0;
     this.at = at;
     this.titleEl.textContent = r.name || 'Riimukivi';
-    this.footEl.textContent = (r.first ? `Uusi kivi käännetty (${r.count}) · ` : '') + '[E] sulje';
+    this.footEl.textContent = mobileText((r.first ? `Uusi kivi käännetty (${r.count}) · ` : '') + '[E] sulje');
     this.textEl.textContent = '';
     const c = this.canvas;
     const g = c.getContext('2d');

@@ -143,14 +143,20 @@ export class Player {
     _fwd.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
     _right.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
     _wish.set(0, 0, 0);
-    if (alive) {
+    // Sessio 63: puhelimen joystick antaa analogisen suunnan (pieni kallistus = hitaampi).
+    let analog = 1;
+    if (alive && input.axisActive && input.enabled) {
+      _wish.addScaledVector(_fwd, input.axisY).addScaledVector(_right, input.axisX);
+      analog = Math.min(1, Math.hypot(input.axisX, input.axisY));
+    } else if (alive) {
       if (input.down('KeyW') || input.down('ArrowUp')) _wish.add(_fwd);
       if (input.down('KeyS') || input.down('ArrowDown')) _wish.sub(_fwd);
       if (input.down('KeyD') || input.down('ArrowRight')) _wish.add(_right);
       if (input.down('KeyA') || input.down('ArrowLeft')) _wish.sub(_right);
     }
-    const moving = _wish.lengthSq() > 0;
-    if (moving) _wish.normalize();
+    const moving = _wish.lengthSq() > 1e-6;
+    if (moving) _wish.normalize().multiplyScalar(analog);
+    else _wish.set(0, 0, 0);
 
     if (this.flying && alive) {
       this._fly(dt, input);

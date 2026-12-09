@@ -1,6 +1,17 @@
 // Näppäimistö ja hiiri. Hiiri lukitaan (pointer lock) pelatessa.
+// Sessio 63: kosketustila (puhelin, ui/mobile.js). Kosketusohjaimet syöttävät
+// saman tilan kuin näppäimistö ja hiiri (näppäimet, painikkeet, katseen
+// liike), joten pelilogiikka ei erota niitä. Hiiren lukitusta ei puhelimessa
+// ole, joten lock()/unlock() jäljittelevät sitä (sama pointerlockchange-
+// tapahtuma, johon pelin tilasiirtymät nojaavat). Joystick antaa lisäksi
+// analogisen suunnan (axisX/axisY), jolloin pieni kallistus kävelee hitaasti.
 export class Input {
-  constructor(canvas) {
+  constructor(canvas, { touch = false } = {}) {
+    this.touch = touch;
+    this._fakeLock = false;
+    this.axisX = 0;
+    this.axisY = 0;
+    this.axisActive = false;
     this.canvas = canvas;
     this.keys = new Set();
     this.pressed = new Set(); // tällä ruudulla painetut
@@ -26,14 +37,15 @@ export class Input {
     window.addEventListener('blur', () => { this.keys.clear(); this.buttons.clear(); });
 
     document.addEventListener('mousemove', (e) => {
-      if (!this.locked) return;
+      if (!this.locked || this.touch) return;
       // Suodata selainten satunnaiset valtavat hypyt.
       if (Math.abs(e.movementX) > 400 || Math.abs(e.movementY) > 400) return;
       this.mouseDX += e.movementX;
       this.mouseDY += e.movementY;
     });
     document.addEventListener('mousedown', (e) => {
-      if (!this.locked) return;
+      // Kosketustilassa napautuksista syntyvät hiiritapahtumat eivät ole iskuja.
+      if (!this.locked || this.touch) return;
       this.buttons.add(e.button);
       this.clicked.add(e.button);
     });
@@ -45,12 +57,16 @@ export class Input {
       { passive: true },
     );
     document.addEventListener('pointerlockchange', () => {
-      this.locked = document.pointerLockElement === this.canvas;
+      this.locked = this.touch ? this._fakeLock : document.pointerLockElement === this.canvas;
       if (!this.locked) { this.keys.clear(); this.buttons.clear(); }
     });
   }
 
   lock() {
+    if (this.touch) {
+      if (!this._fakeLock) { this._fakeLock = true; document.dispatchEvent(new Event('pointerlockchange')); }
+      return;
+    }
     try {
       const p = this.canvas.requestPointerLock();
       if (p && p.catch) p.catch(() => {});
@@ -60,7 +76,27 @@ export class Input {
   }
 
   unlock() {
+    if (this.touch) {
+      if (this._fakeLock) { this._fakeLock = false; document.dispatchEvent(new Event('pointerlockchange')); }
+      return;
+    }
     if (document.pointerLockElement) document.exitPointerLock();
+  }
+
+  // Kosketusohjaimille (ui/mobile.js): hiiren painike 0 (lyö) tai 2 (torju/käytä).
+  setButton(b, down) {
+    if (down) {
+      if (!this.locked) return;
+      this.buttons.add(b);
+      this.clicked.add(b);
+    } else this.buttons.delete(b);
+  }
+
+  // Katseen liike kosketuksesta (kuvapisteinä, kuten hiiren liike).
+  look(dx, dy) {
+    if (!this.locked) return;
+    this.mouseDX += dx;
+    this.mouseDY += dy;
   }
 
   down(code) {

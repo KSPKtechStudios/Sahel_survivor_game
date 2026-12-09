@@ -2,6 +2,29 @@
 
 Mitä peliin on lisätty tai muutettu. Uusin ylimpänä.
 
+## 2026-12-09 (sessio 63): puhelinversio
+
+- **Peliä voi pelata puhelimella** (käyttäjä: mobiiliversio, joystick-ohjaus ja käyttöliittymän säätö). Sama peli ja sama linkki: kosketusnäytöllä puhelintila kytkeytyy itsestään (`?mobile=1` pakottaa sen päälle esim. tabletilla, `?mobile=0` pois).
+- **Kosketusohjaimet:**
+  - vasen puoli: joystick syntyy peukalon kohdalle; pieni kallistus kävelee hitaasti, reunaan asti työnnettynä juostaan;
+  - oikea puoli: pyyhkäisy kääntää katsetta (herkkyys asetuksista: "Katseen herkkyys");
+  - napit oikeassa alakulmassa: Lyö (pidä pohjassa: iskusarjat ja jousen jännitys), Käytä (torju, syö, aseta, rakennusvalikko), Poimi, Hyppy ja Kyykky;
+  - yläreunassa: Tauko, Reppu, Kartta, Opas, Heitä ja Toinen käsi;
+  - pikapalkin paikkaa napauttamalla valitaan esine; repussa, kartalla ja rakennusvalikossa Sulje-nappi; kuoltua napautus herättää.
+- **Käyttöliittymä puhelimelle:** HUD skaalautuu näytön mukaan, terveys ja ruoka ovat ylhäällä vasemmalla (ohjainten alta pois), pikapalkin paikat ovat isompia, toimintokehotteissa lukee nappien nimet ("[Poimi]", "[Lyö]") näppäinten sijaan, valikot mahtuvat matalalle näytölle.
+- **Koko näyttö ja vaakataso:** ensimmäinen kosketus vie koko näytön tilaan ja lukitsee vaakatasoon (Android); pystyasennossa pyydetään kääntämään puhelin. Intro ohitetaan napauttamalla. Selaimen zoomaus ja vieritys estetty pelissä.
+
+## 2026-11-23 (sessio 62): suorituskyky (selainpeli)
+
+- **Peli piirtää ruudussa paljon vähemmän** (käyttäjä: peli ei käytännössä pyöri hyvälläkään koneella). Mittaus samoissa paikoissa ennen ja jälkeen (maailmapiirto kahdelta ruudulta, sisältää varjot):
+  - savanni 2,47 M → 1,25 M kolmiota;
+  - karstivuoristo 15,6 M → 4,1 M;
+  - sademetsä 21,5 M → 9,2 M;
+  - aavikko 4,6 M → 1,4 M.
+- **Näkymäkarsinta:** puut, pensaat, kivet ja muut esineet piirretään vain, jos ne ovat kameran näkökentässä. Ennen kaikki näköetäisyyden esineet piirrettiin joka ruudulla, myös selän takana olevat. Varjoa heittävät esineet piirretään 40 m:n säteellä myös kameran takana, ettei varjoja katoa kuvasta. Sumun takana olevia esineitä ei piirretä (hiekkamyrskyssä, sumussa ja sateessa iso säästö).
+- **Sademetsän raskaat puut** (latvuspuu, kapokkipuu ja jättiläispuu, 7 000–10 000 kolmiota) näytetään tarkkana mallina vain lähimmillä palasilla; kauempana kevyt malli, jonka sademetsän usva peittää.
+- **Kuvan tarkkuus:** korkealla ja sitä matalammilla laatutasoilla kuva lasketaan enintään näytön tarkkuudella (ennen tarkoilla näytöillä 1,5-kertaisena eli yli kaksinkertainen pikselimäärä); ultra enintään 1,5-kertainen. Reunanpehmennys (MSAA) laatutason mukaan: ultra 4, korkea ja keskitaso 2, matala ei. Canvasin oma, turha reunanpehmennys pois.
+
 ## 2026-11-02 (sessio 61): Godot-siirtokoe, vaihe 1 (kohina ja pelaajan liikkuminen)
 
 - **Uusi kansio `godot/`:** Godot 4.7 -projekti, johon peliä kokeillaan siirtää pienin askelin. Selainpeli ei muutu.

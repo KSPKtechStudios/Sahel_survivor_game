@@ -1,5 +1,15 @@
 # TODO
 
+## Puhelinversio (sessio 63)
+- [x] Kosketusohjaimet, HUD:n skaalaus, valikot matalalle näytölle, koko näyttö ja vaakataso.
+- [ ] Käyttäjä testaa omalla puhelimella: ohjauksen tuntuma (joystick, katse, napit), nappien koko ja paikat, reppu (napauta ottaaksesi ja laskeaksesi; pitkä painallus = oikea klikkaus), kartta, FPS.
+- [ ] Avoin: repun pikasiirto (Shift+klikkaus) ja pinon jako puuttuvat kosketuksella; kartan vetäminen ja zoomaus sormin; rakennusvalikon kääntö ja purku (R/X) napeiksi, kun vasara on kädessä; veneen purjeiden säätö (nuolinäppäimet) napeiksi.
+
+## Suorituskyky (sessio 62)
+- [x] Näkymäkarsinta esineinstansseille, sademetsäpuiden LOD, pikselitiheys ja MSAA.
+- [ ] Käyttäjä kokeilee omalla koneellaan: FPS (Asetukset → Näytä FPS) savannilla, sademetsässä ja karstivuoristossa, laatutasot korkea ja ultra; näkyykö puiden mallin vaihtumista tai puuttuvia varjoja kuvan reunoilla.
+- [ ] Seuraavat vaihtoehdot, jos vielä hidas: maaston LOD (helmoilla), sademetsän kaukomalleille kolmas, vielä kevyempi taso (n. 1 000 puuta × 800 kolmiota), varjokaskadien kantama ja varjoa heittävien rajaus, jälkikäsittelyn yhdistelyvaiheen keventäminen.
+
 ## Godot-siirto (sessio 61)
 - [x] Vaihe 1: kohina (`noise.js`), pelaajan liikkuminen (`player.js`), koemaasto, vertailutestit JS:ään.
 - [ ] Käyttäjä kokeilee vaihetta 1 omalla koneellaan (Godot 4.7, `godot/project.godot`, F5): liikkumisen tuntuma, juoksu, hyppy, kyykky, seinä; mikä FPS omalla koneella.
