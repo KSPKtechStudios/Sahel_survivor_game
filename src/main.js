@@ -74,6 +74,7 @@ import { BoatHud } from './ui/boatHud.js';
 import { Menu } from './ui/menu.js';
 import { MenuCamp, CAMP_SHOTS } from './ui/menuCamp.js';
 import { MenuLife } from './ui/menuLife.js';
+import { MOBILE, MobileControls } from './ui/mobile.js';
 import { DevTools } from './ui/devtools.js';
 
 const $ = (id) => document.getElementById(id);
@@ -172,7 +173,9 @@ window.sahelUnlockAudio = () => { music.unlock(); sfx.unlock(); };
 const inventory = new Inventory();
 const guide = new Guide();
 const player = new Player(camera);
-const input = new Input(canvas);
+// Sessio 63: kosketusnäytöllä puhelinohjaimet (ui/mobile.js).
+const input = new Input(canvas, { touch: MOBILE });
+const mobile = MOBILE ? new MobileControls(input) : null;
 const viewmodel = new ViewModel(models.items);
 const mobs = new Mobs({ scene, world, drops, debris, bursts, player, env, structures, fire, blood });
 // Kaatuvat puut: osumat pelaajaan ja olentoihin, ketjukaato (sessio 13).
@@ -990,6 +993,7 @@ function frame(now) {
   const simDt = running || state === 'menu' ? dt : 0;
   elapsed += simDt;
   input.enabled = state === 'playing';
+  if (mobile) mobile.setState(state);
 
   if (state === 'playing') handleHotbar();
 

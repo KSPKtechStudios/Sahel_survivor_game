@@ -2,6 +2,21 @@
 
 Uusin merkintä ylimpänä.
 
+## 2026-12-09 (sessio 63)
+**Tehtiin**
+- Käyttäjä: puhelimelle sopiva versio (pyörii hyvin kännyllä), joystick-ohjaus ja GUI:n säätö.
+- Ratkaisu: puhelintila samassa pelissä (`ui/mobile.js`, `mobile.css`), ei erillistä kopiota. `Input`: kosketustila, hiiren lukituksen jäljitelmä, analoginen suunta; `player.js` käyttää sitä.
+- Testattu puhelimen emuloinnilla (Playwright 844 × 390, kosketus; scratchpad `mobtest.mjs`, `mobdbg.mjs`): intro napautuksella, valikko, maailman luonti napautuksilla, joystick (liike ≈ 7 m), katse, Lyö pohjassa, pikapalkki, reppu ja Sulje, tauko ja Jatka, kartta ja Sulje. Kuvat: `m_*.png`.
+- Korjattu testin aikana: Maailmat-paneelin "Luo maailma" jäi ruudun alle (kaksi saraketta matalalla näytöllä), pikapalkin osuma (HUD ilman pointer-eventsiä → rajoista).
+- Työympäristö vaihtui (uusi kontti); työ tehtiin samaan haaraan kuin PR #6 (avoinna), joten PR kattaa nyt suorituskyvyn ja puhelinversion.
+
+**Kesken / tiedossa**
+- Oikealla puhelimella ei testattu (ei laitetta pilvessä); koko näytön tila ja vaakalukitus toimivat vain Androidilla.
+- Repun pikasiirto ja pinon jako, kartan sormiohjaus, rakennuksen R/X ja veneen purjenapit puuttuvat (TODO).
+
+**Seuraavaksi**
+- Käyttäjän kokemus puhelimella: nappien koko ja paikat, herkkyys, FPS.
+
 ## 2026-11-23 (sessio 62)
 **Tehtiin**
 - Käyttäjä: palataan selainpeliin, se ei käytännössä pyöri hyvälläkään koneella; LODeja ja renderöintioptimointeja.

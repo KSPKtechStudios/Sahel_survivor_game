@@ -1,5 +1,10 @@
 # TODO
 
+## Puhelinversio (sessio 63)
+- [x] Kosketusohjaimet, HUD:n skaalaus, valikot matalalle näytölle, koko näyttö ja vaakataso.
+- [ ] Käyttäjä testaa omalla puhelimella: ohjauksen tuntuma (joystick, katse, napit), nappien koko ja paikat, reppu (napauta ottaaksesi ja laskeaksesi; pitkä painallus = oikea klikkaus), kartta, FPS.
+- [ ] Avoin: repun pikasiirto (Shift+klikkaus) ja pinon jako puuttuvat kosketuksella; kartan vetäminen ja zoomaus sormin; rakennusvalikon kääntö ja purku (R/X) napeiksi, kun vasara on kädessä; veneen purjeiden säätö (nuolinäppäimet) napeiksi.
+
 ## Suorituskyky (sessio 62)
 - [x] Näkymäkarsinta esineinstansseille, sademetsäpuiden LOD, pikselitiheys ja MSAA.
 - [ ] Käyttäjä kokeilee omalla koneellaan: FPS (Asetukset → Näytä FPS) savannilla, sademetsässä ja karstivuoristossa, laatutasot korkea ja ultra; näkyykö puiden mallin vaihtumista tai puuttuvia varjoja kuvan reunoilla.

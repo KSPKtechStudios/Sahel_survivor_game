@@ -1,0 +1,134 @@
+/* Sessio 63: puhelinversio (ui/mobile.js). Kaikki säännöt body.mobile-luokan
+   alla, joten tietokoneella mikään ei muutu. HUD skaalataan näytön mukaan
+   (--hud-zoom, HUD on suunniteltu n. 1280 × 720:lle) ja siirretään
+   kosketusohjainten alta: terveys ja ruoka ylös vasemmalle, opas yläreunaan. */
+
+body.mobile { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+body.mobile #game { touch-action: none; }
+
+/* --- HUD pienemmäksi ja ohjainten alta pois --- */
+body.mobile #hud, body.mobile #inventory, body.mobile #buildmenu { zoom: var(--hud-zoom, 0.6); }
+body.mobile #vitals { top: 16px; bottom: auto; left: 16px; flex-direction: column-reverse; }
+body.mobile #stamina { top: 112px; bottom: auto; left: 20px; right: auto; transform: none; }
+body.mobile #notifications { top: 170px; bottom: auto; }
+body.mobile #guide { top: 96px; bottom: auto; right: auto; left: 50%; transform: translateX(-50%); width: 360px; }
+body.mobile #hotbar { bottom: 14px; gap: 9px; }
+body.mobile #hotbar .slot { width: 84px; height: 84px; }
+body.mobile #ammo { left: calc(50% + 300px); }
+body.mobile #effects { bottom: 150px; }
+body.mobile #item-name { bottom: 176px; }
+body.mobile #boat-hud { top: 150px; }
+body.mobile #fps { top: auto; bottom: 8px; }
+body.mobile .win-help, body.mobile .bm-help, body.mobile .win-key, body.mobile .inv-close { display: none; }
+
+/* --- Kosketusohjaimet --- */
+#touch { position: fixed; inset: 0; pointer-events: none; --k: var(--touch-k, 1); font-family: 'Cinzel', 'Alegreya', serif; }
+#touch > * { display: none; }
+#touch[data-state='playing'] .t-zone,
+#touch[data-state='playing'] .t-stick,
+#touch[data-state='playing'] .t-top,
+#touch[data-state='playing'] .t-btns { display: block; }
+#touch[data-state='inventory'] .t-close,
+#touch[data-state='map'] .t-close,
+#touch[data-state='build'] .t-close { display: flex; }
+
+.t-zone { position: absolute; top: 0; bottom: 0; pointer-events: auto; touch-action: none; }
+.t-move { left: 0; width: 42%; }
+.t-look { left: 42%; right: 0; }
+
+/* Joystick: näkyy vain painettaessa, syntyy peukalon kohdalle. */
+.t-stick {
+  position: absolute; width: calc(116px * var(--k)); height: calc(116px * var(--k));
+  margin: calc(-58px * var(--k)) 0 0 calc(-58px * var(--k)); border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 14, 8, 0.25), rgba(20, 14, 8, 0.45));
+  border: 1.5px solid rgba(239, 230, 214, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), inset 0 0 18px rgba(0, 0, 0, 0.35);
+  opacity: 0; transition: opacity 120ms ease-out; pointer-events: none;
+}
+#touch[data-state='playing'] .t-stick.on { opacity: 1; }
+.t-knob {
+  position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(255, 240, 210, 0.85), rgba(216, 176, 108, 0.75) 60%, rgba(140, 100, 50, 0.8));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+}
+
+/* Yläreunan pienet napit. */
+.t-top {
+  position: absolute; top: calc(8px * var(--k)); left: 50%; transform: translateX(-50%);
+  display: flex !important; gap: calc(8px * var(--k));
+}
+#touch:not([data-state='playing']) .t-top { display: none !important; }
+.t-sm {
+  pointer-events: auto; touch-action: none;
+  width: calc(42px * var(--k)); height: calc(42px * var(--k)); padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(16, 11, 7, 0.5); border: 1px solid rgba(239, 230, 214, 0.28);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); color: #efe6d6;
+}
+.t-sm svg { width: 56%; height: 56%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t-sm.on, .t-b.on { background: rgba(216, 176, 108, 0.45); border-color: rgba(243, 220, 170, 0.8); transform: scale(0.94); }
+
+/* Toimintonapit oikeassa alakulmassa (peukalon kaari). */
+.t-btns { position: absolute; right: 0; bottom: 0; width: 0; height: 0; }
+.t-b {
+  position: absolute; pointer-events: auto; touch-action: none; padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 50%; color: #f6ead2;
+  background: radial-gradient(circle at 50% 35%, rgba(60, 42, 26, 0.62), rgba(16, 11, 7, 0.62));
+  border: 1.5px solid rgba(239, 230, 214, 0.34);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 210, 0.12);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  transition: transform 80ms ease-out, background 120ms;
+}
+.t-b span { font-weight: 700; font-size: calc(12px * var(--k)); letter-spacing: 0.12em; text-transform: uppercase; }
+.t-b small { font-family: 'Alegreya', serif; font-style: italic; font-size: calc(10px * var(--k)); opacity: 0.75; }
+.t-attack { width: calc(84px * var(--k)); height: calc(84px * var(--k)); right: calc(26px * var(--k)); bottom: calc(30px * var(--k)); border-color: rgba(243, 220, 170, 0.6); }
+.t-attack span { font-size: calc(15px * var(--k)); }
+.t-use { width: calc(60px * var(--k)); height: calc(60px * var(--k)); right: calc(36px * var(--k)); bottom: calc(132px * var(--k)); }
+.t-pick { width: calc(60px * var(--k)); height: calc(60px * var(--k)); right: calc(116px * var(--k)); bottom: calc(108px * var(--k)); }
+.t-jump { width: calc(60px * var(--k)); height: calc(60px * var(--k)); right: calc(126px * var(--k)); bottom: calc(26px * var(--k)); }
+.t-crouch { width: calc(46px * var(--k)); height: calc(46px * var(--k)); right: calc(200px * var(--k)); bottom: calc(18px * var(--k)); }
+.t-crouch span { font-size: calc(9px * var(--k)); letter-spacing: 0.06em; }
+
+/* Sulje (reppu, kartta, rakennusvalikko). */
+.t-close {
+  position: absolute; top: calc(10px * var(--k)); right: calc(12px * var(--k)); pointer-events: auto; touch-action: none;
+  align-items: center; gap: 6px; padding: calc(8px * var(--k)) calc(14px * var(--k)); border-radius: 999px;
+  background: rgba(16, 11, 7, 0.75); border: 1px solid rgba(239, 230, 214, 0.35); color: #efe6d6;
+  font-weight: 700; font-size: calc(12px * var(--k)); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.t-close svg { width: calc(16px * var(--k)); height: calc(16px * var(--k)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* Pystyasento: pyydä kääntämään. */
+.t-rotate {
+  position: fixed; inset: 0; z-index: 200000; pointer-events: auto;
+  align-items: center; justify-content: center; text-align: center; padding: 24px;
+  background: #0b0704; color: #efe6d6; font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+@media (orientation: portrait) {
+  body.mobile #touch .t-rotate { display: flex; }
+}
+
+/* --- Valikot matalalle näytölle --- */
+@media (max-height: 520px) {
+  body.mobile .mm-side { padding-top: 18px; padding-bottom: 12px; }
+  body.mobile .logo-word { font-size: 46px; }
+  body.mobile .logo-rule { margin-top: 8px; }
+  body.mobile .panels { margin-top: 14px; }
+  body.mobile .menu-list { gap: 0; }
+  body.mobile .mbtn { padding: 8px 0; }
+  body.mobile .panel.sheet { padding: 14px 18px 10px; }
+  body.mobile .ptitle { margin-bottom: 8px; }
+  body.mobile .set-row { padding: 6px 4px; }
+  body.mobile .mm-footer { display: none; }
+  /* Alivalikoissa logo pois ja paneeli koko korkeudelle; maailmat kahdessa sarakkeessa. */
+  body.mobile .logo-slot.shrink { display: none; }
+  body.mobile .mm-side.wide .panels { margin-top: 0; }
+  body.mobile .mm-side.wide { padding-top: 10px; }
+  body.mobile .worlds-layout { grid-template-columns: 1.1fr 1fr; gap: 18px; }
+  body.mobile .world-new { padding-left: 18px; border-left: 1px solid rgba(239, 230, 214, 0.11); gap: 8px; }
+  body.mobile .nw-hint { display: none; }
+  body.mobile .field input { padding: 5px 0 4px; font-size: 15px; }
+  body.mobile .mbtn.cta { padding: 10px 24px; }
+}

@@ -26,6 +26,10 @@ ja mene osoitteeseen `http://localhost:8080/`. (Suoraan tiedostona `file://` ava
 
 Haarojen testauslinkit: `https://raw.githack.com/KSPKtechStudios/Sahel_survivor_game/<haara>/index.html`
 
+### Puhelimella (sessio 63)
+
+Avaa sama linkki puhelimen selaimessa ja käännä puhelin vaakatasoon. Kosketusnäytöllä puhelinohjaimet tulevat itsestään (pakota: `index.html?mobile=1`): vasen puoli = joystick, oikea puoli = katse, napit oikeassa alakulmassa (Lyö, Käytä, Poimi, Hyppy, Kyykky) ja yläreunassa (Tauko, Reppu, Kartta, Opas, Heitä, Toinen käsi).
+
 ### Ohjaimet
 
 | Näppäin | Toiminto |

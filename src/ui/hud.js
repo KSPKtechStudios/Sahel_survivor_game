@@ -1,5 +1,6 @@
 // HUD: pikapalkki, tähtäin ja kohteen nimi, terveys ja kestävyys, osuma- ja
 // hukkumistehosteet, kuolemaruutu, ilmoitukset.
+import { mobileText } from './mobile.js';
 import { CONFIG } from '../config.js';
 import { AMMO_ORDER } from '../game/archery.js';
 import { ITEMS } from '../game/items.js';
@@ -331,7 +332,7 @@ export class Hud {
       this.targetKey = key;
       this.targetShown = true;
       this.targetName.textContent = prompt.name;
-      this.targetAction.textContent = prompt.action || '';
+      this.targetAction.textContent = mobileText(prompt.action || '');
       this.targetAction.classList.toggle('warn', !!prompt.warn);
       if (prompt.hp != null) {
         this.targetHp.style.display = 'block';

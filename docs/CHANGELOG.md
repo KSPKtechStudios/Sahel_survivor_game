@@ -2,6 +2,18 @@
 
 Mitä peliin on lisätty tai muutettu. Uusin ylimpänä.
 
+## 2026-12-09 (sessio 63): puhelinversio
+
+- **Peliä voi pelata puhelimella** (käyttäjä: mobiiliversio, joystick-ohjaus ja käyttöliittymän säätö). Sama peli ja sama linkki: kosketusnäytöllä puhelintila kytkeytyy itsestään (`?mobile=1` pakottaa sen päälle esim. tabletilla, `?mobile=0` pois).
+- **Kosketusohjaimet:**
+  - vasen puoli: joystick syntyy peukalon kohdalle; pieni kallistus kävelee hitaasti, reunaan asti työnnettynä juostaan;
+  - oikea puoli: pyyhkäisy kääntää katsetta (herkkyys asetuksista: "Katseen herkkyys");
+  - napit oikeassa alakulmassa: Lyö (pidä pohjassa: iskusarjat ja jousen jännitys), Käytä (torju, syö, aseta, rakennusvalikko), Poimi, Hyppy ja Kyykky;
+  - yläreunassa: Tauko, Reppu, Kartta, Opas, Heitä ja Toinen käsi;
+  - pikapalkin paikkaa napauttamalla valitaan esine; repussa, kartalla ja rakennusvalikossa Sulje-nappi; kuoltua napautus herättää.
+- **Käyttöliittymä puhelimelle:** HUD skaalautuu näytön mukaan, terveys ja ruoka ovat ylhäällä vasemmalla (ohjainten alta pois), pikapalkin paikat ovat isompia, toimintokehotteissa lukee nappien nimet ("[Poimi]", "[Lyö]") näppäinten sijaan, valikot mahtuvat matalalle näytölle.
+- **Koko näyttö ja vaakataso:** ensimmäinen kosketus vie koko näytön tilaan ja lukitsee vaakatasoon (Android); pystyasennossa pyydetään kääntämään puhelin. Intro ohitetaan napauttamalla. Selaimen zoomaus ja vieritys estetty pelissä.
+
 ## 2026-11-23 (sessio 62): suorituskyky (selainpeli)
 
 - **Peli piirtää ruudussa paljon vähemmän** (käyttäjä: peli ei käytännössä pyöri hyvälläkään koneella). Mittaus samoissa paikoissa ennen ja jälkeen (maailmapiirto kahdelta ruudulta, sisältää varjot):
